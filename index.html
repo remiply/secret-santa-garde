@@ -3,131 +3,115 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Secret Santa – Garde du 25</title>
-<link href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<title>Secret Santa · Garde du 25</title>
+<meta property="og:title" content="Secret Santa · Garde du 25">
+<meta property="og:image" content="https://remiply.github.io/secret-santa-garde/mascotte.jpg">
+<link href="https://fonts.googleapis.com/css2?family=Bangers&family=Big+Shoulders+Display:wght@800;900&family=Inter:wght@600;800&display=swap" rel="stylesheet">
 <style>
+:root{--y:#F2C230;--r:#D8141C;--k:#111}
 *{box-sizing:border-box;margin:0;padding:0}
-body{min-height:100vh;font-family:Inter,system-ui,sans-serif;color:#fff;
-  background:radial-gradient(circle at 50% 0%,#b3121b 0%,#6d0a10 55%,#2a0306 100%) fixed;
-  display:flex;justify-content:center;padding:28px 18px 40px}
-.snow{position:fixed;inset:0;pointer-events:none;overflow:hidden}
-.flake{position:absolute;top:-10px;opacity:.8;animation:fall linear infinite}
+html{background:#2a0306}
+body{min-height:100vh;font-family:Inter,system-ui,sans-serif;color:#fff;text-align:center;
+  background:radial-gradient(circle at 50% 0%,#c3141d 0%,#7a0b12 50%,#2a0306 100%) fixed;padding:22px 18px 34px}
+.snow{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+.flake{position:absolute;top:-12px;color:#fff;animation:fall linear infinite}
 @keyframes fall{to{transform:translateY(110vh)}}
-.card{position:relative;width:100%;max-width:420px;text-align:center;z-index:2}
-.badge{display:inline-block;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);padding:6px 12px;border-radius:99px;margin-bottom:16px}
-h1{font-family:'Mountains of Christmas',cursive;font-size:50px;line-height:1;margin-bottom:10px;text-shadow:0 3px 0 rgba(0,0,0,.25)}
-.sub{font-size:16px;opacity:.92;margin-bottom:22px;line-height:1.5}
-.rules{background:rgba(0,0,0,.25);border-radius:16px;padding:14px 16px;font-size:15px;line-height:1.5;text-align:left;margin-bottom:24px}
-.rules li{margin-left:18px;margin-bottom:4px}
-.rules b{color:#ffd84d}
-h2{font-size:17px;font-weight:800;margin-bottom:12px}
+main{position:relative;z-index:1;max-width:420px;margin:0 auto}
+.badge{position:relative;container-type:inline-size;width:min(300px,78vw);margin:0 auto;animation:bob 4s ease-in-out infinite}
+.badge img{display:block;width:100%;border-radius:26px;border:4px solid var(--k);box-shadow:0 0 0 4px var(--y),0 20px 40px rgba(0,0,0,.5)}
+.badge b{position:absolute;left:22%;right:22%;top:78.5%;height:11%;display:flex;align-items:center;justify-content:center;
+  font:400 10.5cqw/1 Bangers,sans-serif;white-space:nowrap;letter-spacing:.04em;color:#fff;-webkit-text-stroke:.55cqw var(--k);paint-order:stroke fill}
+@keyframes bob{50%{transform:translateY(-6px)}}
+.small .badge{width:150px}.small .badge img{border-width:3px;border-radius:18px;box-shadow:0 0 0 3px var(--y),0 12px 24px rgba(0,0,0,.5)}
+.sub{margin-top:22px;font:800 17px 'Big Shoulders Display',sans-serif;letter-spacing:.16em;color:var(--y)}
+.chip{display:inline-block;margin-top:10px;background:var(--k);color:var(--y);font:900 20px 'Big Shoulders Display';letter-spacing:.08em;padding:6px 16px;border-radius:10px;border:2px solid var(--y)}
+h2{margin:26px 0 12px;font:900 26px 'Big Shoulders Display';letter-spacing:.06em}
 .names{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.names button{min-height:52px;border:0;border-radius:14px;background:#fff;color:#7a0b12;font:800 17px Inter,sans-serif;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px}
-.names button.taken{background:rgba(255,255,255,.18);color:#fff}
-.names button:focus-visible,.btn:focus-visible,input:focus-visible{outline:3px solid #ffd84d;outline-offset:2px}
-.legend{font-size:13px;opacity:.75;margin-top:10px}
+.names button{min-height:52px;border:0;border-radius:12px;background:var(--y);color:var(--k);cursor:pointer;
+  font:900 22px 'Big Shoulders Display',sans-serif;letter-spacing:.03em;text-transform:uppercase;border-bottom:5px solid #a9811a}
+.names button:last-child:nth-child(odd){grid-column:1/-1}
+.names button.t{background:rgba(0,0,0,.35);color:rgba(255,255,255,.6);border-bottom-color:rgba(0,0,0,.4)}
+.names button:active{transform:translateY(2px)}
+button:focus-visible,input:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.msg{font-size:14px;opacity:.85;grid-column:1/-1;padding:12px}
 .panel{display:none}
-.who{font-size:22px;font-weight:800;margin-bottom:6px}
-.help{font-size:15px;opacity:.9;margin-bottom:16px;line-height:1.5}
-input{width:180px;font:800 34px Inter,sans-serif;text-align:center;letter-spacing:.35em;padding:10px 0 10px .35em;border-radius:14px;border:0;color:#7a0b12;margin-bottom:14px}
-.btn{display:block;width:100%;min-height:52px;border:0;border-radius:14px;background:#ffd84d;color:#5a0a0f;font:800 17px Inter,sans-serif;cursor:pointer;margin-bottom:10px}
-.btn.ghost{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.4)}
-.err{color:#ffd84d;font-weight:600;min-height:22px;margin-bottom:10px;font-size:15px}
-.gift{width:190px;height:190px;margin:0 auto 18px;cursor:pointer}
-.gift.shake{animation:shake .6s}
-@keyframes shake{20%,60%{transform:rotate(-6deg)}40%,80%{transform:rotate(6deg)}}
-.lbl{font-size:16px;opacity:.85;margin-bottom:8px}
-.name{font-size:50px;font-weight:800;color:#ffd84d;margin-bottom:20px;animation:pop .5s cubic-bezier(.2,1.6,.4,1)}
+.who{margin-top:22px;font:900 58px/.95 'Big Shoulders Display';text-transform:uppercase;letter-spacing:.02em}
+.help{margin:10px auto 0;max-width:300px;font:600 16px/1.45 Inter;opacity:.92}
+input{display:block;margin:24px auto 0;width:230px;height:76px;border-radius:14px;border:4px solid var(--k);background:#fff;color:var(--k);
+  font:900 48px 'Big Shoulders Display';letter-spacing:.5em;text-indent:.5em;text-align:center;box-shadow:0 0 0 3px var(--y)}
+.err{min-height:24px;margin-top:12px;color:var(--y);font-weight:800;font-size:15px}
+.btn{display:block;width:100%;max-width:320px;margin:8px auto 0;height:58px;border:0;border-radius:12px;background:var(--k);color:var(--y);
+  font:900 26px 'Big Shoulders Display';letter-spacing:.12em;cursor:pointer;border-bottom:5px solid #000}
+.btn:disabled{opacity:.6}
+.ghost{display:block;margin:16px auto 0;background:none;border:0;color:#fff;opacity:.75;font:600 15px Inter;min-height:44px;cursor:pointer;text-decoration:underline}
+.lbl{margin-top:28px;font:900 24px 'Big Shoulders Display';letter-spacing:.14em;color:var(--y)}
+.ribbon{position:relative;width:100%;max-width:380px;height:110px;margin:6px auto 0;animation:pop .6s cubic-bezier(.2,1.6,.4,1)}
+.ribbon svg{position:absolute;inset:0;width:100%;height:100%}
+.ribbon b{position:absolute;inset:0 12% 6px;white-space:nowrap;display:flex;align-items:center;justify-content:center;
+  font:400 clamp(40px,13vw,58px)/1 Bangers;letter-spacing:.04em;-webkit-text-stroke:7px var(--k);paint-order:stroke fill}
 @keyframes pop{from{transform:scale(.3);opacity:0}}
-.shh{margin-top:16px;font-size:14px;opacity:.8}
-.foot{margin-top:26px;font-size:13px;opacity:.7;line-height:1.5}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.foot{margin-top:30px;font-size:13px;opacity:.65}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important}}
 </style>
 </head>
 <body>
 <div class="snow" id="snow"></div>
-<div class="card">
-  <div class="badge">Garde du 25 décembre · CS Asnières</div>
-  <h1>Secret Santa</h1>
+<main>
+  <section id="home">
+    <div class="badge"><img src="mascotte.jpg" alt="Bouledogue pompier du 27 avec un bonnet de Noël"><b>SECRET SANTA</b></div>
+    <p class="sub">GARDE DU 25 · ASNI 27</p>
+    <span class="chip">20 € MAX</span>
+    <h2>TOUCHE TON NOM</h2>
+    <div class="names" id="names"><p class="msg">Chargement…</p></div>
+  </section>
 
-  <div id="home">
-    <p class="sub">Le tirage est fait. Touche ton nom pour découvrir à qui tu offres un cadeau.</p>
-    <ul class="rules">
-      <li>Budget : <b>15 € max</b> par cadeau.</li>
-      <li>Tu apportes ton cadeau le <b>25 au matin</b>.</li>
-      <li>On ouvre les cadeaux au café, après le repas des régions.</li>
-      <li>Tu gardes le secret jusque-là.</li>
-    </ul>
-    <h2>Touche ton nom</h2>
-    <div class="names" id="names"><p class="legend" style="grid-column:1/-1">Chargement…</p></div>
-    <p class="legend">🔒 = nom déjà ouvert, protégé par un code.</p>
-  </div>
-
-  <div class="panel" id="pin">
+  <section class="panel small" id="pin">
+    <div class="badge"><img src="mascotte.jpg" alt=""><b>SECRET SANTA</b></div>
     <p class="who" id="who"></p>
     <p class="help" id="help"></p>
     <input id="code" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off" aria-label="Code à 4 chiffres">
     <p class="err" id="err" role="alert"></p>
-    <button class="btn" id="go">Valider</button>
-    <button class="btn ghost" id="back">Ce n'est pas moi</button>
-  </div>
+    <button class="btn" id="go">VALIDER</button>
+    <button class="ghost" id="back">C'est pas moi</button>
+  </section>
 
-  <div class="panel" id="gift">
-    <div class="gift" id="box"></div>
-    <p class="help">Touche le cadeau pour découvrir ton binôme.</p>
-  </div>
+  <section class="panel small" id="open">
+    <div class="badge"><img src="mascotte.jpg" alt=""><b>SECRET SANTA</b></div>
+    <p class="lbl">TU OFFRES À</p>
+    <div class="ribbon">
+      <svg viewBox="0 0 380 110" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M6 34 L58 30 L48 56 L60 86 L6 84 L22 58 Z" fill="#9a0e14" stroke="#111" stroke-width="4" stroke-linejoin="round"/>
+        <path d="M374 34 L322 30 L332 56 L320 86 L374 84 L358 58 Z" fill="#9a0e14" stroke="#111" stroke-width="4" stroke-linejoin="round"/>
+        <path d="M44 16 Q190 0 336 16 L336 94 Q190 78 44 94 Z" fill="#D8141C" stroke="#111" stroke-width="5" stroke-linejoin="round"/>
+      </svg>
+      <b id="to"></b>
+    </div>
+    <span class="chip" style="margin-top:18px">20 € MAX</span>
+  </section>
 
-  <div class="panel" id="open">
-    <p class="lbl">Tu offres un cadeau à</p>
-    <div class="name" id="to"></div>
-    <ul class="rules">
-      <li>Budget : <b>15 € max</b>.</li>
-      <li>Cadeau à apporter le <b>25 au matin</b>.</li>
-      <li>Ouverture au café, après le repas des régions.</li>
-    </ul>
-    <p class="shh">🤫 Ne montre pas ton écran. Garde ton code : il te permet de revoir ce nom.</p>
-  </div>
-
-  <p class="foot">Tu t'es trompé de nom, ton nom est déjà pris ou tu as oublié ton code ? Préviens Rémi.</p>
-</div>
+  <p class="foot">Code oublié ou mauvais nom ? Vois avec Petitou.</p>
+</main>
 
 <script>
 {
 const API='https://n8n.srv1593357.hstgr.cloud/webhook/secret-santa-garde-2026';
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const giftSVG='<svg viewBox="0 0 200 200"><rect x="30" y="80" width="140" height="105" rx="8" fill="#1f8a4c"/><rect x="20" y="58" width="160" height="34" rx="8" fill="#24a35a"/><rect x="88" y="58" width="24" height="127" fill="#ffd84d"/><path d="M100 58 C70 20,40 40,62 58Z M100 58 C130 20,160 40,138 58Z" fill="#ffd84d"/><circle cx="100" cy="58" r="9" fill="#f2b705"/></svg>';
-$('box').innerHTML=giftSVG;
-const show=id=>{['home','pin','gift','open'].forEach(p=>$(p).style.display=p===id?'block':'none');window.scrollTo(0,0)};
-let current=null,taken=[],target='';
-
-function reveal(to){
-  target=to;show('gift');
-  $('box').onclick=()=>{$('box').classList.add('shake');setTimeout(()=>{$('to').textContent=target;show('open')},650)};
-}
-
-/* anciens liens perso (#s...) : toujours valables */
-const K='NOEL25';
-function dec(h){try{let s='';for(let i=0;i<h.length;i+=2)s+=String.fromCharCode(parseInt(h.substr(i,2),16)^K.charCodeAt((i/2)%K.length));return s}catch(e){return null}}
-const raw=(location.hash||'').replace('#','');
-const old=raw.startsWith('s')?dec(raw.slice(1)):null;
-if(old&&old.includes('|')){const p=old.split('|');$('who').textContent='';reveal(p[1]);}
-else{show('home');load();}
+const show=id=>{['home','pin','open'].forEach(p=>$(p).style.display=p===id?'block':'none');window.scrollTo(0,0)};
+let current=null,taken=[];
 
 async function load(){
   try{
-    const r=await fetch(API+'?a=status',{cache:'no-store'});const d=await r.json();
+    const d=await fetch(API+'?a=status',{cache:'no-store'}).then(r=>r.json());
     taken=d.taken||[];
-    $('names').innerHTML=(d.names||[]).map(n=>{const t=taken.includes(n);return `<button class="${t?'taken':''}" data-n="${esc(n)}">${t?'🔒 ':''}${esc(n)}</button>`}).join('');
-  }catch(e){$('names').innerHTML='<p class="legend" style="grid-column:1/-1">Impossible de charger la liste. Vérifie ta connexion et recharge la page.</p>'}
+    $('names').innerHTML=(d.names||[]).map(n=>{const t=taken.includes(n);return `<button class="${t?'t':''}" data-n="${esc(n)}">${t?'🔒 ':''}${esc(n)}</button>`}).join('');
+  }catch(e){$('names').innerHTML='<p class="msg">Pas de connexion. Recharge la page.</p>'}
 }
-
 $('names').addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b)return;
   current=b.dataset.n;const t=taken.includes(current);
-  $('who').textContent='Salut '+current+' !';
-  $('help').textContent=t?'Ton nom est déjà ouvert. Tape ton code à 4 chiffres pour revoir ton binôme.':'Choisis un code à 4 chiffres et retiens-le bien. Il protège ton nom : personne d\'autre ne pourra voir ton binôme.';
-  $('go').textContent=t?'Voir mon binôme':'Valider mon code';
+  $('who').textContent=current;
+  $('help').textContent=t?'Tape ton code à 4 chiffres.':'Choisis un code à 4 chiffres. Il protège ton nom.';
   $('code').value='';$('err').textContent='';show('pin');setTimeout(()=>$('code').focus(),50);
 });
 $('back').addEventListener('click',()=>{show('home');load()});
@@ -138,19 +122,20 @@ $('go').addEventListener('click',async()=>{
   if(!/^[0-9]{4}$/.test(p)){$('err').textContent='Il faut 4 chiffres.';return}
   $('go').disabled=true;$('err').textContent='';
   try{
-    const r=await fetch(API+'?a=reveal&n='+encodeURIComponent(current)+'&p='+p,{cache:'no-store'});const d=await r.json();
-    if(d.ok)reveal(d.to);
+    const d=await fetch(API+'?a=reveal&n='+encodeURIComponent(current)+'&p='+p,{cache:'no-store'}).then(r=>r.json());
+    if(d.ok){$('to').textContent=d.to;show('open')}
     else if(d.error==='wrong')$('err').textContent='Mauvais code. Encore '+d.left+' essai'+(d.left>1?'s':'')+'.';
-    else if(d.error==='locked')$('err').textContent='Trop d\'essais : ce nom est bloqué. Préviens Rémi.';
+    else if(d.error==='locked')$('err').textContent='Trop d\'essais : nom bloqué. Vois avec Petitou.';
     else $('err').textContent='Ça n\'a pas marché. Réessaie.';
   }catch(e){$('err').textContent='Pas de connexion. Réessaie.'}
   $('go').disabled=false;
 });
+show('home');load();
 
 const snow=$('snow');
-for(let i=0;i<40;i++){const f=document.createElement('div');f.className='flake';f.textContent='❄';
-  f.style.left=Math.random()*100+'vw';f.style.fontSize=(8+Math.random()*14)+'px';
-  f.style.animationDuration=(6+Math.random()*8)+'s';f.style.animationDelay=(-Math.random()*14)+'s';snow.appendChild(f);}
+for(let i=0;i<45;i++){const f=document.createElement('div');f.className='flake';f.textContent='❄';
+  f.style.left=Math.random()*100+'vw';f.style.fontSize=(7+Math.random()*13)+'px';f.style.opacity=(.35+Math.random()*.55).toFixed(2);
+  f.style.animationDuration=(7+Math.random()*9)+'s';f.style.animationDelay=(-Math.random()*16)+'s';snow.appendChild(f);}
 }
 </script>
 </body>
