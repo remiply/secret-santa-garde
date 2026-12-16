@@ -6,71 +6,152 @@
 <title>Secret Santa – Garde du 25</title>
 <link href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
-  *{box-sizing:border-box;margin:0;padding:0}
-  body{min-height:100vh;font-family:Inter,system-ui,sans-serif;color:#fff;
-    background:radial-gradient(circle at 50% 0%,#b3121b 0%,#6d0a10 55%,#2a0306 100%);
-    display:flex;align-items:center;justify-content:center;padding:24px;overflow:hidden}
-  .snow{position:fixed;inset:0;pointer-events:none}
-  .flake{position:absolute;top:-10px;color:#fff;opacity:.8;animation:fall linear infinite}
-  @keyframes fall{to{transform:translateY(110vh)}}
-  .card{position:relative;width:100%;max-width:380px;text-align:center;z-index:2}
-  .badge{display:inline-block;font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;
-    background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);padding:6px 12px;border-radius:99px;margin-bottom:18px}
-  h1{font-family:'Mountains of Christmas',cursive;font-size:46px;line-height:1;margin-bottom:8px;text-shadow:0 3px 0 rgba(0,0,0,.25)}
-  .hello{font-size:18px;opacity:.9;margin-bottom:28px}
-  .hello b{font-weight:800}
-  .gift{width:200px;height:200px;margin:0 auto 24px;cursor:pointer;transition:transform .2s}
-  .gift:active{transform:scale(.95)}
-  .gift.shake{animation:shake .6s}
-  @keyframes shake{20%,60%{transform:rotate(-6deg)}40%,80%{transform:rotate(6deg)}}
-  .hint{font-size:15px;opacity:.85}
-  .reveal{display:none}
-  .reveal .lbl{font-size:16px;opacity:.85;margin-bottom:10px}
-  .name{font-size:52px;font-weight:800;color:#ffd84d;letter-spacing:.02em;margin-bottom:22px;
-    animation:pop .5s cubic-bezier(.2,1.6,.4,1)}
-  @keyframes pop{from{transform:scale(.3);opacity:0}}
-  .rules{background:rgba(0,0,0,.25);border-radius:16px;padding:16px;font-size:14px;line-height:1.5;text-align:left}
-  .rules li{margin-left:18px}
-  .shh{margin-top:16px;font-size:13px;opacity:.7}
-  .err{font-size:16px;opacity:.9;line-height:1.5}
+*{box-sizing:border-box;margin:0;padding:0}
+body{min-height:100vh;font-family:Inter,system-ui,sans-serif;color:#fff;
+  background:radial-gradient(circle at 50% 0%,#b3121b 0%,#6d0a10 55%,#2a0306 100%) fixed;
+  display:flex;justify-content:center;padding:28px 18px 40px}
+.snow{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+.flake{position:absolute;top:-10px;opacity:.8;animation:fall linear infinite}
+@keyframes fall{to{transform:translateY(110vh)}}
+.card{position:relative;width:100%;max-width:420px;text-align:center;z-index:2}
+.badge{display:inline-block;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);padding:6px 12px;border-radius:99px;margin-bottom:16px}
+h1{font-family:'Mountains of Christmas',cursive;font-size:50px;line-height:1;margin-bottom:10px;text-shadow:0 3px 0 rgba(0,0,0,.25)}
+.sub{font-size:16px;opacity:.92;margin-bottom:22px;line-height:1.5}
+.rules{background:rgba(0,0,0,.25);border-radius:16px;padding:14px 16px;font-size:15px;line-height:1.5;text-align:left;margin-bottom:24px}
+.rules li{margin-left:18px;margin-bottom:4px}
+.rules b{color:#ffd84d}
+h2{font-size:17px;font-weight:800;margin-bottom:12px}
+.names{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.names button{min-height:52px;border:0;border-radius:14px;background:#fff;color:#7a0b12;font:800 17px Inter,sans-serif;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px}
+.names button.taken{background:rgba(255,255,255,.18);color:#fff}
+.names button:focus-visible,.btn:focus-visible,input:focus-visible{outline:3px solid #ffd84d;outline-offset:2px}
+.legend{font-size:13px;opacity:.75;margin-top:10px}
+.panel{display:none}
+.who{font-size:22px;font-weight:800;margin-bottom:6px}
+.help{font-size:15px;opacity:.9;margin-bottom:16px;line-height:1.5}
+input{width:180px;font:800 34px Inter,sans-serif;text-align:center;letter-spacing:.35em;padding:10px 0 10px .35em;border-radius:14px;border:0;color:#7a0b12;margin-bottom:14px}
+.btn{display:block;width:100%;min-height:52px;border:0;border-radius:14px;background:#ffd84d;color:#5a0a0f;font:800 17px Inter,sans-serif;cursor:pointer;margin-bottom:10px}
+.btn.ghost{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.4)}
+.err{color:#ffd84d;font-weight:600;min-height:22px;margin-bottom:10px;font-size:15px}
+.gift{width:190px;height:190px;margin:0 auto 18px;cursor:pointer}
+.gift.shake{animation:shake .6s}
+@keyframes shake{20%,60%{transform:rotate(-6deg)}40%,80%{transform:rotate(6deg)}}
+.lbl{font-size:16px;opacity:.85;margin-bottom:8px}
+.name{font-size:50px;font-weight:800;color:#ffd84d;margin-bottom:20px;animation:pop .5s cubic-bezier(.2,1.6,.4,1)}
+@keyframes pop{from{transform:scale(.3);opacity:0}}
+.shh{margin-top:16px;font-size:14px;opacity:.8}
+.foot{margin-top:26px;font-size:13px;opacity:.7;line-height:1.5}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 <div class="snow" id="snow"></div>
-<div class="card" id="app"></div>
-<script>
-const K="NOEL25";
-function dec(h){try{let s="";for(let i=0;i<h.length;i+=2){s+=String.fromCharCode(parseInt(h.substr(i,2),16)^K.charCodeAt((i/2)%K.length));}return decodeURIComponent(escape(s));}catch(e){return null}}
-const app=document.getElementById('app');
-const raw=(location.hash||"").replace("#","");
-const data=raw.startsWith("s")?dec(raw.slice(1)):null;
-const parts=data&&data.includes("|")?data.split("|"):null;
-const giftSVG=`<svg viewBox="0 0 200 200"><rect x="30" y="80" width="140" height="105" rx="8" fill="#1f8a4c"/><rect x="20" y="58" width="160" height="34" rx="8" fill="#24a35a"/><rect x="88" y="58" width="24" height="127" fill="#ffd84d"/><path d="M100 58 C70 20,40 40,62 58Z M100 58 C130 20,160 40,138 58Z" fill="#ffd84d"/><circle cx="100" cy="58" r="9" fill="#f2b705"/></svg>`;
-if(!parts){
-  app.innerHTML=`<div class="badge">Garde du 25 décembre</div><h1>Secret Santa</h1><p class="err">Ouvre le lien perso qu'on t'a envoyé pour découvrir à qui tu fais ton cadeau 🎅</p>`;
-}else{
-  const [me,target]=parts;
-  app.innerHTML=`<div class="badge">Garde du 25 décembre · Asnières</div>
+<div class="card">
+  <div class="badge">Garde du 25 décembre · CS Asnières</div>
   <h1>Secret Santa</h1>
-  <p class="hello">Salut <b>${me}</b> !</p>
-  <div id="closed"><div class="gift" id="gift">${giftSVG}</div><p class="hint">Touche le cadeau pour découvrir ton binôme</p></div>
-  <div class="reveal" id="open">
+
+  <div id="home">
+    <p class="sub">Le tirage est fait. Touche ton nom pour découvrir à qui tu offres un cadeau.</p>
+    <ul class="rules">
+      <li>Budget : <b>15 € max</b> par cadeau.</li>
+      <li>Tu apportes ton cadeau le <b>25 au matin</b>.</li>
+      <li>On ouvre les cadeaux au café, après le repas des régions.</li>
+      <li>Tu gardes le secret jusque-là.</li>
+    </ul>
+    <h2>Touche ton nom</h2>
+    <div class="names" id="names"><p class="legend" style="grid-column:1/-1">Chargement…</p></div>
+    <p class="legend">🔒 = nom déjà ouvert, protégé par un code.</p>
+  </div>
+
+  <div class="panel" id="pin">
+    <p class="who" id="who"></p>
+    <p class="help" id="help"></p>
+    <input id="code" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off" aria-label="Code à 4 chiffres">
+    <p class="err" id="err" role="alert"></p>
+    <button class="btn" id="go">Valider</button>
+    <button class="btn ghost" id="back">Ce n'est pas moi</button>
+  </div>
+
+  <div class="panel" id="gift">
+    <div class="gift" id="box"></div>
+    <p class="help">Touche le cadeau pour découvrir ton binôme.</p>
+  </div>
+
+  <div class="panel" id="open">
     <p class="lbl">Tu offres un cadeau à</p>
-    <div class="name">${target}</div>
-    <div class="rules"><ul>
-      <li>Garde le secret jusqu'à l'ouverture.</li>
-      <li>Cadeau à apporter le 25 au matin.</li>
-      <li>Ouverture des cadeaux au café, après le repas des régions.</li>
-    </ul></div>
-    <p class="shh">🤫 Ne montre pas ton écran.</p>
-  </div>`;
-  const g=document.getElementById('gift');
-  g.addEventListener('click',()=>{g.classList.add('shake');setTimeout(()=>{document.getElementById('closed').style.display='none';document.getElementById('open').style.display='block';},650);});
+    <div class="name" id="to"></div>
+    <ul class="rules">
+      <li>Budget : <b>15 € max</b>.</li>
+      <li>Cadeau à apporter le <b>25 au matin</b>.</li>
+      <li>Ouverture au café, après le repas des régions.</li>
+    </ul>
+    <p class="shh">🤫 Ne montre pas ton écran. Garde ton code : il te permet de revoir ce nom.</p>
+  </div>
+
+  <p class="foot">Tu t'es trompé de nom, ton nom est déjà pris ou tu as oublié ton code ? Préviens Rémi.</p>
+</div>
+
+<script>
+{
+const API='https://n8n.srv1593357.hstgr.cloud/webhook/secret-santa-garde-2026';
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const giftSVG='<svg viewBox="0 0 200 200"><rect x="30" y="80" width="140" height="105" rx="8" fill="#1f8a4c"/><rect x="20" y="58" width="160" height="34" rx="8" fill="#24a35a"/><rect x="88" y="58" width="24" height="127" fill="#ffd84d"/><path d="M100 58 C70 20,40 40,62 58Z M100 58 C130 20,160 40,138 58Z" fill="#ffd84d"/><circle cx="100" cy="58" r="9" fill="#f2b705"/></svg>';
+$('box').innerHTML=giftSVG;
+const show=id=>{['home','pin','gift','open'].forEach(p=>$(p).style.display=p===id?'block':'none');window.scrollTo(0,0)};
+let current=null,taken=[],target='';
+
+function reveal(to){
+  target=to;show('gift');
+  $('box').onclick=()=>{$('box').classList.add('shake');setTimeout(()=>{$('to').textContent=target;show('open')},650)};
 }
-const snow=document.getElementById('snow');
+
+/* anciens liens perso (#s...) : toujours valables */
+const K='NOEL25';
+function dec(h){try{let s='';for(let i=0;i<h.length;i+=2)s+=String.fromCharCode(parseInt(h.substr(i,2),16)^K.charCodeAt((i/2)%K.length));return s}catch(e){return null}}
+const raw=(location.hash||'').replace('#','');
+const old=raw.startsWith('s')?dec(raw.slice(1)):null;
+if(old&&old.includes('|')){const p=old.split('|');$('who').textContent='';reveal(p[1]);}
+else{show('home');load();}
+
+async function load(){
+  try{
+    const r=await fetch(API+'?a=status',{cache:'no-store'});const d=await r.json();
+    taken=d.taken||[];
+    $('names').innerHTML=(d.names||[]).map(n=>{const t=taken.includes(n);return `<button class="${t?'taken':''}" data-n="${esc(n)}">${t?'🔒 ':''}${esc(n)}</button>`}).join('');
+  }catch(e){$('names').innerHTML='<p class="legend" style="grid-column:1/-1">Impossible de charger la liste. Vérifie ta connexion et recharge la page.</p>'}
+}
+
+$('names').addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  current=b.dataset.n;const t=taken.includes(current);
+  $('who').textContent='Salut '+current+' !';
+  $('help').textContent=t?'Ton nom est déjà ouvert. Tape ton code à 4 chiffres pour revoir ton binôme.':'Choisis un code à 4 chiffres et retiens-le bien. Il protège ton nom : personne d\'autre ne pourra voir ton binôme.';
+  $('go').textContent=t?'Voir mon binôme':'Valider mon code';
+  $('code').value='';$('err').textContent='';show('pin');setTimeout(()=>$('code').focus(),50);
+});
+$('back').addEventListener('click',()=>{show('home');load()});
+$('code').addEventListener('input',e=>{e.target.value=e.target.value.replace(/[^0-9]/g,'').slice(0,4)});
+$('code').addEventListener('keydown',e=>{if(e.key==='Enter')$('go').click()});
+$('go').addEventListener('click',async()=>{
+  const p=$('code').value;
+  if(!/^[0-9]{4}$/.test(p)){$('err').textContent='Il faut 4 chiffres.';return}
+  $('go').disabled=true;$('err').textContent='';
+  try{
+    const r=await fetch(API+'?a=reveal&n='+encodeURIComponent(current)+'&p='+p,{cache:'no-store'});const d=await r.json();
+    if(d.ok)reveal(d.to);
+    else if(d.error==='wrong')$('err').textContent='Mauvais code. Encore '+d.left+' essai'+(d.left>1?'s':'')+'.';
+    else if(d.error==='locked')$('err').textContent='Trop d\'essais : ce nom est bloqué. Préviens Rémi.';
+    else $('err').textContent='Ça n\'a pas marché. Réessaie.';
+  }catch(e){$('err').textContent='Pas de connexion. Réessaie.'}
+  $('go').disabled=false;
+});
+
+const snow=$('snow');
 for(let i=0;i<40;i++){const f=document.createElement('div');f.className='flake';f.textContent='❄';
   f.style.left=Math.random()*100+'vw';f.style.fontSize=(8+Math.random()*14)+'px';
   f.style.animationDuration=(6+Math.random()*8)+'s';f.style.animationDelay=(-Math.random()*14)+'s';snow.appendChild(f);}
+}
 </script>
 </body>
 </html>
